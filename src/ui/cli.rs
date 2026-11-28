@@ -494,7 +494,7 @@ async fn get_minecraft_information(
     }
     let minecraft_versions = crate::net::manifest::fetch_versions(&generation).await?;
     let intermediary_versions = crate::net::meta::fetch_intermediary_versions(&generation).await?;
-    let meta_game_versions = crate::net::meta::fetch_game_versions(&None).await?;
+    let meta_game_versions = crate::net::meta::fetch_game_versions(&generation).await?;
     let mut meta_versions_map = HashMap::with_capacity(meta_game_versions.len());
     for ele in meta_game_versions {
         meta_versions_map.insert(ele.version.clone(), ele);
